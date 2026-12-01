@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RoMind AI</title>
+  <title>RoMind AI [GitHub Pages • WebLLM]</title>
   <style>
     :root {
       --bg: #070c16;
@@ -57,6 +57,18 @@
       font-weight: 900;
       font-size: 16px;
       color: #fff;
+    }
+
+    .source-tag {
+      display: inline-block;
+      margin-right: 8px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.45);
     }
 
     .pill {
@@ -300,8 +312,10 @@
     <div class="brand">
       <div class="logo">RM</div>
       <div>
-        <div style="font-weight:800;font-size:18px;">RoMind AI</div>
-        <div style="font-size:12px;color:var(--muted);">واجهة التحكم والربط مع بلوجن RoMind 2.4 • محرك WebLLM بلا API وبلا وقت</div>
+        <div style="font-weight:800;font-size:18px;">
+          RoMind AI <span class="source-tag">GitHub Pages • WebLLM</span>
+        </div>
+        <div style="font-size:12px;color:var(--muted);">نسخة GitHub المحلية • بلا API وبلا وقت • متصلة ببلوجن RoMind 2.4</div>
       </div>
     </div>
 
@@ -315,12 +329,12 @@
     <section id="gateSection" class="card gate-card">
       <div id="gatePill" class="pill pill-off" style="margin-bottom:12px;">
         <span class="dot"></span>
-        <span id="gatePillText">جاري تجهيز WebLLM</span>
+        <span id="gatePillText">GitHub Pages • تجهيز WebLLM</span>
       </div>
 
       <h2 id="gateTitle" style="margin:0 0 8px;font-size:20px;">تجهيز الذكاء الاصطناعي المحلي (Qwen2.5-Coder-1.5B)</h2>
       <p id="gateDesc" class="desc">
-        يتم تحميل النموذج داخل متصفحك ليشتغل بلا API وبلا حدود وقت. يمكنك فتح الواجهة مباشرة أو انتظار اكتمال التحميل مرة واحدة فقط ليُحفظ في المتصفح.
+        هذه نسخة GitHub Pages المحلية وتعمل بلا API وبلا حدود وقت. يمكنك فتح الواجهة مباشرة أو انتظار اكتمال التحميل مرة واحدة فقط ليُحفظ في المتصفح.
       </p>
 
       <div class="btn-row">
@@ -337,7 +351,7 @@
         </div>
 
         <div class="stats">
-          <div class="stat"><span>محرك الذكاء</span><strong id="stConn">WebLLM محلي</strong></div>
+          <div class="stat"><span>المصدر</span><strong id="stConn">GitHub • WebLLM</strong></div>
           <div class="stat"><span>حالة الشاشة</span><strong id="stWin">مفتوح</strong></div>
           <div class="stat"><span>أبعاد الشاشة</span><strong id="stScr">0 × 0</strong></div>
           <div class="stat"><span>وضع الاستوديو</span><strong id="stMode">Edit Mode</strong></div>
@@ -389,12 +403,12 @@
   <script type="module">
     import { CreateMLCEngine } from "https://esm.run/@mlc-ai/web-llm";
 
-    const APPS_SCRIPT_EXEC_URL = "";
+    const APPS_SCRIPT_EXEC_URL = "https://script.google.com/macros/s/AKfycbya3VgYxgIbTyIGYLNsDK274BX4_zIhC06j286iSLiVMj-1caQqp4Jx2XXSJfO0N1DIjQ/exec";
     const SESSION_KEY = "5211485938988416349";
     const PLUGIN_24_URL = "https://create.roblox.com/store/asset/132807315622631/RoMind-24";
     const MODEL_ID = "Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC";
 
-    const STORAGE_CHATS = "ROMIND_CHATS_ROMIND_V24";
+    const STORAGE_CHATS = "ROMIND_GITHUB_CHATS_V24";
     const MAX_CHATS = 3;
 
     let mlcEngine = null;
@@ -432,7 +446,7 @@
             id: "chat_1",
             title: "دردشة 1",
             messages: [
-              { role: "ai", text: "أهلاً بك في RoMind AI! يشتغل النموذج محلياً في متصفحك (Qwen2.5-Coder-1.5B) بلا API وبلا وقت ينتهي. اكتب طلبك في Roblox Studio أو Luau." }
+              { role: "ai", text: "[GitHub Pages • WebLLM] أهلاً بك في نسخة GitHub! يشتغل النموذج محلياً في متصفحك (Qwen2.5-Coder-1.5B) بلا API وبلا وقت ينتهي." }
             ]
           }
         ]
@@ -512,13 +526,13 @@
 
       if (modelReady) {
         topPill.className = "pill pill-on";
-        topPillText.textContent = "جاهز • WebLLM محلي (بلا API وبلا وقت)";
+        topPillText.textContent = "GitHub جاهز • WebLLM محلي (بلا API وبلا وقت)";
       } else {
         topPill.className = "pill pill-off";
-        topPillText.textContent = "جاري تحميل النموذج المحلي...";
+        topPillText.textContent = "GitHub • جاري تحميل النموذج المحلي...";
       }
 
-      document.getElementById("stConn").textContent = modelReady ? "جاهز (محلي)" : "جاري التحميل";
+      document.getElementById("stConn").textContent = modelReady ? "GitHub • جاهز" : "GitHub • تحميل";
       document.getElementById("stWin").textContent = document.visibilityState === "visible" ? "مفتوح" : "في الخلفية";
       document.getElementById("stScr").textContent = (studioState.screenWidth || window.screen.width) + " × " + (studioState.screenHeight || window.screen.height);
       document.getElementById("stMode").textContent = studioState.mode || "Edit Mode";
@@ -549,7 +563,7 @@
         modelLoading = false;
         updateProgress(100, "النموذج المحلي جاهز للعمل بلا API وبلا وقت");
         document.getElementById("gatePill").className = "pill pill-on";
-        document.getElementById("gatePillText").textContent = "النموذج جاهز 100%";
+        document.getElementById("gatePillText").textContent = "GitHub • النموذج جاهز 100%";
         document.getElementById("gateDesc").textContent = "تم تحميل النموذج وحفظه في متصفحك. اضغط (فتح الواجهة والبدء) للدخول.";
         updateStatusUI();
       } catch (err) {
@@ -618,7 +632,7 @@
       }
       if (!modelReady || !mlcEngine) {
         return {
-          reply: "النموذج المحلي غير جاهز بعد (تأكد من دعم المتصفح لـ WebGPU واكتمال التحميل).",
+          reply: "[GitHub Pages • WebLLM] النموذج المحلي غير جاهز بعد (تأكد من دعم المتصفح لـ WebGPU واكتمال التحميل).",
           steps: []
         };
       }
@@ -695,7 +709,7 @@
       const nc = {
         id: "chat_" + Date.now(),
         title: "دردشة جديدة " + (db.chats.length + 1),
-        messages: [{ role: "ai", text: "دردشة جديدة جاهزة." }]
+        messages: [{ role: "ai", text: "[GitHub Pages • WebLLM] دردشة جديدة جاهزة." }]
       };
       db.chats.push(nc);
       db.activeId = nc.id;
@@ -712,7 +726,7 @@
     };
 
     document.getElementById("clearBtn").onclick = function () {
-      currentChat().messages = [{ role: "ai", text: "تم مسح الدردشة." }];
+      currentChat().messages = [{ role: "ai", text: "[GitHub Pages • WebLLM] تم مسح الدردشة." }];
       saveData();
       render();
     };
