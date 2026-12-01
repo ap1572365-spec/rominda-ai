@@ -375,7 +375,7 @@
         <div id="chatBox" class="chat-box"></div>
 
         <div class="composer">
-          <input id="promptInput" type="text" placeholder="اكتب أمرك أو طلب سكربت Luau..." />
+          <input id="promptInput" type="text" placeholder="اكتب سؤالك أو أمرك..." />
           <button id="sendBtn" type="button" class="btn btn-green">إرسال</button>
         </div>
       </main>
@@ -383,8 +383,7 @@
   </div>
 
   <script>
-    const PLUGIN_24_URL = "https://create.roblox.com/store/asset/132807315622631/RoMind-24";
-    const STORAGE_CHATS = "ROMINDA_CLEAN_CHATS_V1";
+    const STORAGE_CHATS = "ROMINDA_ADAPTIVE_CHATS_V1";
     const MAX_CHATS = 3;
 
     function defaultData() {
@@ -465,69 +464,76 @@
       render();
     }
 
-    function generateLocalLuauReply(promptText) {
-      const p = String(promptText || "").trim();
-      const lower = p.toLowerCase();
+    function extractMathExpression(text) {
+      const cleaned = text.replace(/[^\d+\-*/().%\s]/g, " ").trim();
+      if (!/[0-9]/.test(cleaned) || !/[+\-*/%]/.test(cleaned)) return null;
+      const parts = cleaned.split(/\s+/).filter(Boolean);
+      for (const p of parts) {
+        if (/^[\d+\-*/().%]+$/.test(p) && /[+\-*/%]/.test(p) && /\d/.test(p)) {
+          try {
+            const val = Function('"use strict"; return (' + p + ')')();
+            if (typeof val === "number" && Number.isFinite(val)) return { expr: p, val };
+          } catch (_) {}
+        }
+      }
+      return null;
+    }
 
-      if (lower.indexOf("مجلد") !== -1 || lower.indexOf("folder") !== -1) {
-        return [
-          "Command Bar:",
-          "local ok, err = pcall(function()",
-          "\tlocal f = workspace:FindFirstChild(\"RoMindaFolder\") or Instance.new(\"Folder\")",
-          "\tf.Name = \"RoMindaFolder\"",
-          "\tf.Parent = workspace",
-          "end)",
-          "if not ok then warn(err) end"
-        ].join("\n");
+    function interpretAndReply(promptText, history) {
+      const raw = String(promptText || "").trim();
+      const lower = raw.toLowerCase();
+
+      const mathHit = extractMathExpression(raw);
+      if (mathHit) {
+        return "الناتج: " + mathHit.val;
       }
 
-      if (lower.indexOf("سكربت") !== -1 || lower.indexOf("نقاط") !== -1 || lower.indexOf("script") !== -1 || lower.indexOf("leaderstats") !== -1) {
-        return [
-          "ServerScriptService:",
-          "local Players = game:GetService(\"Players\")",
-          "Players.PlayerAdded:Connect(function(player)",
-          "\tlocal leaderstats = Instance.new(\"Folder\")",
-          "\tleaderstats.Name = \"leaderstats\"",
-          "\tleaderstats.Parent = player",
-          "\tlocal points = Instance.new(\"IntValue\")",
-          "\tpoints.Name = \"Points\"",
-          "\tpoints.Value = 0",
-          "\tpoints.Parent = leaderstats",
-          "end)"
-        ].join("\n");
+      if (/^(مرحبا|هلا|اهلا|أهلا|السلام|سلام|hi|hello|hey)/i.test(raw)) {
+        return "أهلاً بك، كيف أقدر أساعدك اليوم؟";
       }
 
-      if (lower.indexOf("جزء") !== -1 || lower.indexOf("مودل") !== -1 || lower.indexOf("part") !== -1 || lower.indexOf("model") !== -1) {
-        return [
-          "Command Bar:",
-          "local ok, err = pcall(function()",
-          "\tlocal part = workspace:FindFirstChild(\"RoMindaPart\") or Instance.new(\"Part\")",
-          "\tpart.Name = \"RoMindaPart\"",
-          "\tpart.Size = Vector3.new(6, 1, 6)",
-          "\tpart.Anchored = true",
-          "\tpart.Position = Vector3.new(0, 3, 0)",
-          "\tpart.Parent = workspace",
-          "end)",
-          "if not ok then warn(err) end"
-        ].join("\n");
+      if (/(كيف حالك|كيفك|اخبارك|شخبارك)/i.test(raw)) {
+        return "تمام الحمد لله، وش سؤالك أو الشيء اللي تفكر فيه؟";
       }
 
-      return [
-        "Command Bar:",
-        "local ok, err = pcall(function()",
-        "\t-- " + p.replace(/"/g, "'"),
-        "\tprint(\"Executed:\", \"" + p.replace(/"/g, "'") + "\")",
-        "end)",
-        "if not ok then warn(err) end"
-      ].join("\n");
+      if (/(وقت|الساعة|ساعه|التاريخ|اليوم|time|date)/i.test(raw)) {
+        const now = new Date();
+        return now.toLocaleDateString("ar-SA") + " — " + now.toLocaleTimeString("ar-SA");
+      }
+
+      const wantsBuild = /(انشئ|إنشاء|اعمل|سوي|اضف|أضف|برمج|سكربت|كود|مجلد|جزء|مودل|نقاط|leaderstats|folder|script|part|model)/i.test(raw);
+      if (wantsBuild) {
+        if (/(مجلد|folder)/i.test(raw)) {
+          return "local ok, err = pcall(function()\n\tlocal f = workspace:FindFirstChild(\"RoMindaFolder\") or Instance.new(\"Folder\")\n\tf.Name = \"RoMindaFolder\"\n\tf.Parent = workspace\nend)\nif not ok then warn(err) end";
+        }
+        if (/(نقاط|leaderstats)/i.test(raw)) {
+          return "game:GetService(\"Players\").PlayerAdded:Connect(function(player)\n\tlocal ls = Instance.new(\"Folder\")\n\tls.Name = \"leaderstats\"\n\tls.Parent = player\n\tlocal pts = Instance.new(\"IntValue\")\n\tpts.Name = \"Points\"\n\tpts.Parent = ls\nend)";
+        }
+        if (/(جزء|مودل|part|model)/i.test(raw)) {
+          return "local p = workspace:FindFirstChild(\"RoMindaPart\") or Instance.new(\"Part\")\np.Name = \"RoMindaPart\"\np.Anchored = true\np.Size = Vector3.new(6, 1, 6)\np.Parent = workspace";
+        }
+        return "local ok, err = pcall(function()\n\t-- " + raw.replace(/"/g, "'") + "\n\tprint(\"Done\")\nend)\nif not ok then warn(err) end";
+      }
+
+      const prevUserMsgs = history.filter(m => m.role === "user").slice(-3, -1).map(m => m.text);
+      if (/^(ليش|كيف|وين|متى|ليه|وشلون|why|how|where|when)/i.test(raw)) {
+        const topic = prevUserMsgs.length ? " بخصوص \"" + prevUserMsgs[prevUserMsgs.length - 1] + "\"" : "";
+        return "فهمت سؤالك" + topic + " — عطني تفصيل بسيط عن النقطة اللي تقصدها عشان أجاوبك بدقة.";
+      }
+
+      if (raw.endsWith("؟") || raw.endsWith("?")) {
+        return "بخصوص \"" + raw.replace(/[؟?]+$/, "") + "\"، الفكرة تعتمد على الهدف المطلوب؛ هل تقصد تطبيقها في سكربت أو شرح فكرتها؟";
+      }
+
+      return "فهمت عليك بخصوص \"" + raw + "\". وش الخطوة أو النتيجة اللي تبغاها من هذا الكلام؟";
     }
 
     function sendPrompt(text) {
       const clean = String(text || "").trim();
       if (!clean) return;
       pushMsg("user", clean);
-      updateStatusStats("تم توليد السكربت", 100);
-      const reply = generateLocalLuauReply(clean);
+      const reply = interpretAndReply(clean, currentChat().messages);
+      updateStatusStats("تم الرد", 100);
       pushMsg("ai", reply);
     }
 
