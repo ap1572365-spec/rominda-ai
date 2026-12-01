@@ -1,1 +1,752 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoMind AI</title>
+  <style>
+    :root {
+      --bg: #070c16;
+      --card: #0f1829;
+      --card-2: #162238;
+      --line: #26395c;
+      --text: #f8fafc;
+      --muted: #9fb0c9;
+      --blue: #2563eb;
+      --yellow: #facc15;
+      --green: #22c55e;
+      --red: #ef4444;
+    }
 
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 85% 8%, rgba(37, 99, 235, 0.20), transparent 45%),
+        radial-gradient(circle at 12% 88%, rgba(250, 204, 21, 0.08), transparent 42%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 22px;
+      background: rgba(15, 24, 41, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #e11d48, #2563eb);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 16px;
+      color: #fff;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .pill-off {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .pill-on {
+      background: rgba(250, 204, 21, 0.18);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.55);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .gate-card {
+      max-width: 720px;
+      margin: 18px auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .desc {
+      margin: 0 0 16px;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 14px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 11px 16px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-verify { background: var(--yellow); color: #1c1917; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-green { background: var(--green); color: #052e16; }
+    .btn-soft { background: var(--card-2); color: var(--text); border-color: var(--line); }
+    .btn-sm { padding: 8px 13px; font-size: 12.5px; border-radius: 10px; }
+
+    .ai-grid {
+      display: none;
+      grid-template-columns: 330px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .ai-grid.active {
+      display: grid;
+    }
+
+    @media (max-width: 920px) {
+      .ai-grid.active { grid-template-columns: 1fr; }
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      font-size: 12.5px;
+    }
+
+    .stat {
+      background: var(--card-2);
+      border: 1px solid rgba(38, 57, 92, 0.75);
+      border-radius: 11px;
+      padding: 10px 11px;
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 3px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tab {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--blue);
+      border-color: #60a5fa;
+      color: #fff;
+    }
+
+    .row-input {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .row-input input,
+    .composer input {
+      flex: 1;
+      min-width: 170px;
+      padding: 10px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--card-2);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .progress-card {
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      margin-bottom: 8px;
+    }
+
+    .track {
+      width: 100%;
+      height: 11px;
+      background: #080e1a;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--yellow), var(--green));
+      transition: width 0.35s ease;
+    }
+
+    .chat-box {
+      min-height: 230px;
+      max-height: 350px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid rgba(38, 57, 92, 0.8);
+      border-radius: 13px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .msg {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      max-width: 86%;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .msg-user { background: var(--blue); color: #fff; align-self: flex-start; }
+    .msg-ai { background: var(--card); border: 1px solid var(--line); color: #e2e8f0; align-self: flex-end; }
+
+    .composer { display: flex; gap: 8px; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">RM</div>
+      <div>
+        <div style="font-weight:800;font-size:18px;">RoMind AI</div>
+        <div style="font-size:12px;color:var(--muted);">واجهة التحكم والربط مع بلوجن RoMind 2.4 • محرك WebLLM بلا API وبلا وقت</div>
+      </div>
+    </div>
+
+    <div id="topPill" class="pill pill-off">
+      <span class="dot"></span>
+      <span id="topPillText">جاري تهيئة النموذج المحلي...</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <section id="gateSection" class="card gate-card">
+      <div id="gatePill" class="pill pill-off" style="margin-bottom:12px;">
+        <span class="dot"></span>
+        <span id="gatePillText">جاري تجهيز WebLLM</span>
+      </div>
+
+      <h2 id="gateTitle" style="margin:0 0 8px;font-size:20px;">تجهيز الذكاء الاصطناعي المحلي (Qwen2.5-Coder-1.5B)</h2>
+      <p id="gateDesc" class="desc">
+        يتم تحميل النموذج داخل متصفحك ليشتغل بلا API وبلا حدود وقت. يمكنك فتح الواجهة مباشرة أو انتظار اكتمال التحميل مرة واحدة فقط ليُحفظ في المتصفح.
+      </p>
+
+      <div class="btn-row">
+        <button id="verifyBtn" type="button" class="btn btn-verify">فتح الواجهة والبدء</button>
+        <a id="gatePluginLink" class="btn btn-blue" href="https://create.roblox.com/store/asset/132807315622631/RoMind-24" target="_blank" rel="noopener noreferrer">صفحة بلوجن RoMind 2.4</a>
+      </div>
+    </section>
+
+    <section id="aiSection" class="ai-grid">
+      <aside class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+          <h3 style="margin:0;font-size:15px;">تفاصيل الحالة</h3>
+          <button id="refreshBtn" type="button" class="btn btn-soft btn-sm">تحديث الحالة</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><span>محرك الذكاء</span><strong id="stConn">WebLLM محلي</strong></div>
+          <div class="stat"><span>حالة الشاشة</span><strong id="stWin">مفتوح</strong></div>
+          <div class="stat"><span>أبعاد الشاشة</span><strong id="stScr">0 × 0</strong></div>
+          <div class="stat"><span>وضع الاستوديو</span><strong id="stMode">Edit Mode</strong></div>
+          <div class="stat"><span>اللاعب / العدد</span><strong id="stPly">None (0)</strong></div>
+          <div class="stat"><span>PlaceId</span><strong id="stPlace">0</strong></div>
+        </div>
+
+        <div class="btn-row" style="margin-top:12px;">
+          <a id="sidePluginLink" class="btn btn-blue btn-sm" style="flex:1;" href="https://create.roblox.com/store/asset/132807315622631/RoMind-24" target="_blank" rel="noopener noreferrer">بلوجن RoMind 2.4</a>
+          <button id="clearBtn" type="button" class="btn btn-soft btn-sm" style="flex:1;">مسح الدردشة</button>
+        </div>
+      </aside>
+
+      <main class="card">
+        <div id="tabs" class="tabs"></div>
+
+        <div class="row-input">
+          <input id="titleInput" type="text" placeholder="اكتب اسم الدردشة ثم اضغط حفظ..." />
+          <button id="saveTitleBtn" type="button" class="btn btn-soft btn-sm">حفظ الاسم</button>
+          <button id="newChatBtn" type="button" class="btn btn-blue btn-sm">+ دردشة جديدة</button>
+        </div>
+
+        <div class="btn-row" style="margin-bottom:12px;">
+          <button type="button" class="btn btn-soft btn-sm" data-cmd="إنشاء مجلد في Workspace">زر: إضافة مجلد</button>
+          <button type="button" class="btn btn-soft btn-sm" data-cmd="إضافة سكربت نقاط في ServerScriptService">زر: إضافة سكربت</button>
+          <button type="button" class="btn btn-soft btn-sm" data-cmd="إنشاء جزء مودل في Workspace">زر: إضافة جزء</button>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-head">
+            <span id="actText">النشاط الحالي: في انتظار أمرك</span>
+            <strong id="pctText">0%</strong>
+          </div>
+          <div class="track">
+            <div id="barFill" class="fill"></div>
+          </div>
+        </div>
+
+        <div id="chatBox" class="chat-box"></div>
+
+        <div class="composer">
+          <input id="promptInput" type="text" placeholder="اكتب للذكاء الاصطناعي أو اطلب سكربت Luau..." />
+          <button id="sendBtn" type="button" class="btn btn-green">إرسال</button>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <script type="module">
+    import { CreateMLCEngine } from "https://esm.run/@mlc-ai/web-llm";
+
+    const APPS_SCRIPT_EXEC_URL = "";
+    const SESSION_KEY = "5211485938988416349";
+    const PLUGIN_24_URL = "https://create.roblox.com/store/asset/132807315622631/RoMind-24";
+    const MODEL_ID = "Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC";
+
+    const STORAGE_CHATS = "ROMIND_CHATS_ROMIND_V24";
+    const MAX_CHATS = 3;
+
+    let mlcEngine = null;
+    let modelReady = false;
+    let modelLoading = false;
+    let isSending = false;
+    let studioState = {
+      online: false,
+      mode: "Edit Mode",
+      playerCount: 0,
+      playerName: "None",
+      screenWidth: window.screen.width,
+      screenHeight: window.screen.height,
+      placeId: 0
+    };
+
+    function syncPluginLinks() {
+      const gLink = document.getElementById("gatePluginLink");
+      const sLink = document.getElementById("sidePluginLink");
+      if (gLink) {
+        gLink.href = PLUGIN_24_URL;
+        gLink.textContent = "صفحة بلوجن RoMind 2.4";
+      }
+      if (sLink) {
+        sLink.href = PLUGIN_24_URL;
+        sLink.textContent = "بلوجن RoMind 2.4";
+      }
+    }
+
+    function defaultData() {
+      return {
+        activeId: "chat_1",
+        chats: [
+          {
+            id: "chat_1",
+            title: "دردشة 1",
+            messages: [
+              { role: "ai", text: "أهلاً بك في RoMind AI! يشتغل النموذج محلياً في متصفحك (Qwen2.5-Coder-1.5B) بلا API وبلا وقت ينتهي. اكتب طلبك في Roblox Studio أو Luau." }
+            ]
+          }
+        ]
+      };
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_CHATS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.chats) && parsed.chats.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return defaultData();
+    }
+
+    let db = loadData();
+    function saveData() { localStorage.setItem(STORAGE_CHATS, JSON.stringify(db)); }
+    function currentChat() { return db.chats.find(c => c.id === db.activeId) || db.chats[0]; }
+
+    function render() {
+      const tabs = document.getElementById("tabs");
+      tabs.innerHTML = "";
+      db.chats.forEach((c, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "tab" + (c.id === db.activeId ? " active" : "");
+        b.textContent = c.title || ("دردشة " + (idx + 1));
+        b.onclick = function () {
+          db.activeId = c.id;
+          saveData();
+          render();
+        };
+        tabs.appendChild(b);
+      });
+
+      const active = currentChat();
+      document.getElementById("titleInput").value = active.title || "";
+      const box = document.getElementById("chatBox");
+      box.innerHTML = "";
+      active.messages.forEach(m => {
+        const d = document.createElement("div");
+        d.className = "msg " + (m.role === "user" ? "msg-user" : "msg-ai");
+        d.textContent = m.text;
+        box.appendChild(d);
+      });
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function pushMsg(role, text) {
+      if (!text) return;
+      currentChat().messages.push({ role: role, text: text });
+      saveData();
+      render();
+    }
+
+    function updateProgress(pct, activity) {
+      const cleanPct = Math.max(0, Math.min(100, Number(pct || 0)));
+      document.getElementById("pctText").textContent = cleanPct + "%";
+      document.getElementById("barFill").style.width = cleanPct + "%";
+      if (activity) {
+        document.getElementById("actText").textContent = "النشاط الحالي: " + activity;
+      }
+    }
+
+    function openWorkspace() {
+      document.getElementById("gateSection").classList.add("hidden");
+      document.getElementById("aiSection").classList.add("active");
+      updateStatusUI();
+    }
+
+    function updateStatusUI() {
+      syncPluginLinks();
+      const topPill = document.getElementById("topPill");
+      const topPillText = document.getElementById("topPillText");
+
+      if (modelReady) {
+        topPill.className = "pill pill-on";
+        topPillText.textContent = "جاهز • WebLLM محلي (بلا API وبلا وقت)";
+      } else {
+        topPill.className = "pill pill-off";
+        topPillText.textContent = "جاري تحميل النموذج المحلي...";
+      }
+
+      document.getElementById("stConn").textContent = modelReady ? "جاهز (محلي)" : "جاري التحميل";
+      document.getElementById("stWin").textContent = document.visibilityState === "visible" ? "مفتوح" : "في الخلفية";
+      document.getElementById("stScr").textContent = (studioState.screenWidth || window.screen.width) + " × " + (studioState.screenHeight || window.screen.height);
+      document.getElementById("stMode").textContent = studioState.mode || "Edit Mode";
+      document.getElementById("stPly").textContent = (studioState.playerName || "None") + " (" + (studioState.playerCount || 0) + ")";
+      document.getElementById("stPlace").textContent = studioState.placeId || 0;
+    }
+
+    async function initWebLLM() {
+      if (modelLoading || modelReady) return;
+      modelLoading = true;
+      updateProgress(2, "جاري تهيئة محرك WebLLM...");
+
+      try {
+        if (!navigator.gpu) {
+          throw new Error("المتصفح لا يدعم WebGPU حالياً. استخدم Google Chrome أو Microsoft Edge المحدّث.");
+        }
+
+        mlcEngine = await CreateMLCEngine(MODEL_ID, {
+          initProgressCallback: (report) => {
+            const pct = Math.round((report.progress || 0) * 100);
+            const txt = report.text || "جاري تحميل ملفات النموذج...";
+            updateProgress(pct, txt);
+            document.getElementById("gateDesc").textContent = txt + " (" + pct + "%)";
+          }
+        });
+
+        modelReady = true;
+        modelLoading = false;
+        updateProgress(100, "النموذج المحلي جاهز للعمل بلا API وبلا وقت");
+        document.getElementById("gatePill").className = "pill pill-on";
+        document.getElementById("gatePillText").textContent = "النموذج جاهز 100%";
+        document.getElementById("gateDesc").textContent = "تم تحميل النموذج وحفظه في متصفحك. اضغط (فتح الواجهة والبدء) للدخول.";
+        updateStatusUI();
+      } catch (err) {
+        modelLoading = false;
+        modelReady = false;
+        const msg = err && err.message ? err.message : String(err);
+        updateProgress(0, "تعذر تشغيل WebLLM: " + msg);
+        document.getElementById("gateDesc").textContent = "ملاحظة: " + msg + " — يمكنك فتح الواجهة وتجربة الاتصال بالبلوجن.";
+        updateStatusUI();
+      }
+    }
+
+    async function pollBridgeStatus() {
+      if (!APPS_SCRIPT_EXEC_URL) return;
+      try {
+        const res = await fetch(APPS_SCRIPT_EXEC_URL + "?mode=status&t=" + Date.now());
+        const data = await res.json();
+        if (data && data.ok && data.state) {
+          studioState = Object.assign(studioState, data.state);
+          updateStatusUI();
+        }
+      } catch (e) {}
+    }
+
+    async function sendStepsToBridge(promptText, replyText, steps) {
+      if (!APPS_SCRIPT_EXEC_URL) return;
+      try {
+        await fetch(APPS_SCRIPT_EXEC_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            key: SESSION_KEY,
+            command: "enqueue_steps",
+            prompt: promptText,
+            chatId: currentChat().id,
+            reply: replyText,
+            steps: Array.isArray(steps) ? steps : []
+          })
+        });
+      } catch (e) {}
+    }
+
+    function parseModelOutput(rawText) {
+      const cleaned = String(rawText || "")
+        .replace(/^```json\s*/i, "")
+        .replace(/^```\s*/i, "")
+        .replace(/```$/i, "")
+        .trim();
+
+      try {
+        const obj = JSON.parse(cleaned);
+        if (obj && (obj.reply || Array.isArray(obj.steps))) {
+          return {
+            reply: String(obj.reply || ""),
+            steps: Array.isArray(obj.steps) ? obj.steps : []
+          };
+        }
+      } catch (e) {}
+
+      return { reply: String(rawText || ""), steps: [] };
+    }
+
+    async function askLocalAI(promptText) {
+      if (!modelReady || !mlcEngine) {
+        await initWebLLM();
+      }
+      if (!modelReady || !mlcEngine) {
+        return {
+          reply: "النموذج المحلي غير جاهز بعد (تأكد من دعم المتصفح لـ WebGPU واكتمال التحميل).",
+          steps: []
+        };
+      }
+
+      const active = currentChat();
+      const recentHistory = active.messages.slice(-6).map(m => ({
+        role: m.role === "user" ? "user" : "assistant",
+        content: m.text
+      }));
+
+      const systemPrompt = [
+        "أنت RoMinda AI، مساعد متخصص في Roblox Studio ولغة Luau وCommand Bar.",
+        "رد بنفس لغة المستخدم (العربية أو الإنجليزية) بأسلوب واضح ومفيد.",
+        "إذا طلب المستخدم إنشاء سكربت أو مجلد أو جزء أو صوت في Roblox Studio، أعطه كود Luau كاملاً جاهزاً للعمل، وإذا أمكن أرجع JSON بهذا الشكل:",
+        "{\"reply\":\"شرح وكود Luau وCommand Bar\",\"steps\":[{\"type\":\"create_script\",\"name\":\"ScriptName\",\"parent\":\"ServerScriptService\",\"content\":\"-- Luau code\"}]}",
+        "إذا كان السؤال شرحاً أو نقاشاً فقط، رد نصياً بشكل واضح دون تعقيد."
+      ].join("\n");
+
+      const completion = await mlcEngine.chat.completions.create({
+        temperature: 0.3,
+        messages: [
+          { role: "system", content: systemPrompt },
+          ...recentHistory,
+          { role: "user", content: promptText }
+        ]
+      });
+
+      const content = completion?.choices?.[0]?.message?.content || "";
+      return parseModelOutput(content);
+    }
+
+    async function sendPrompt(text) {
+      if (!text || isSending) return;
+      isSending = true;
+      const sendBtn = document.getElementById("sendBtn");
+      if (sendBtn) sendBtn.disabled = true;
+
+      pushMsg("user", text);
+      updateProgress(35, "جاري التفكير وكتابة الكود محلياً عبر WebLLM...");
+
+      try {
+        const result = await askLocalAI(text);
+        const replyText = result.reply || "تمت معالجة طلبك.";
+        pushMsg("ai", replyText);
+        updateProgress(100, "تم الرد بنجاح بدون API وبدون عدّاد وقت");
+
+        if (result.steps && result.steps.length > 0 && APPS_SCRIPT_EXEC_URL) {
+          await sendStepsToBridge(text, replyText, result.steps);
+        }
+      } catch (err) {
+        const errMsg = err && err.message ? err.message : String(err);
+        pushMsg("ai", "حدث خطأ أثناء التوليد المحلي: " + errMsg);
+        updateProgress(0, "تعذر إكمال التوليد");
+      } finally {
+        isSending = false;
+        if (sendBtn) sendBtn.disabled = false;
+      }
+    }
+
+    document.getElementById("verifyBtn").onclick = function () {
+      openWorkspace();
+      if (!modelReady && !modelLoading) {
+        initWebLLM();
+      }
+    };
+
+    document.getElementById("refreshBtn").onclick = function () {
+      updateStatusUI();
+      pollBridgeStatus();
+    };
+
+    document.getElementById("newChatBtn").onclick = function () {
+      if (db.chats.length >= MAX_CHATS) db.chats.shift();
+      const nc = {
+        id: "chat_" + Date.now(),
+        title: "دردشة جديدة " + (db.chats.length + 1),
+        messages: [{ role: "ai", text: "دردشة جديدة جاهزة." }]
+      };
+      db.chats.push(nc);
+      db.activeId = nc.id;
+      saveData();
+      render();
+    };
+
+    document.getElementById("saveTitleBtn").onclick = function () {
+      const t = document.getElementById("titleInput").value.trim();
+      if (!t) return;
+      currentChat().title = t;
+      saveData();
+      render();
+    };
+
+    document.getElementById("clearBtn").onclick = function () {
+      currentChat().messages = [{ role: "ai", text: "تم مسح الدردشة." }];
+      saveData();
+      render();
+    };
+
+    document.getElementById("sendBtn").onclick = function () {
+      const inp = document.getElementById("promptInput");
+      const val = inp.value.trim();
+      if (!val) return;
+      inp.value = "";
+      sendPrompt(val);
+    };
+
+    document.getElementById("promptInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const inp = document.getElementById("promptInput");
+        const val = inp.value.trim();
+        if (!val) return;
+        inp.value = "";
+        sendPrompt(val);
+      }
+    });
+
+    document.querySelectorAll("[data-cmd]").forEach(btn => {
+      btn.addEventListener("click", function () {
+        sendPrompt(this.getAttribute("data-cmd"));
+      });
+    });
+
+    syncPluginLinks();
+    render();
+    initWebLLM();
+    setInterval(pollBridgeStatus, 4000);
+    pollBridgeStatus();
+  </script>
+</body>
+</html>
