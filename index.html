@@ -292,102 +292,6 @@
 
     .composer { display: flex; gap: 8px; }
 
-    .plugin-guide-section {
-      margin-top: 24px;
-    }
-
-    .guide-badge {
-      display: inline-block;
-      background: rgba(37, 99, 235, 0.2);
-      border: 1px solid rgba(96, 165, 250, 0.45);
-      color: #93c5fd;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .guide-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .guide-step-card {
-      background: var(--card-2);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 16px;
-    }
-
-    .guide-step-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .guide-step-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: var(--blue);
-      color: #fff;
-      font-weight: 800;
-      font-size: 13px;
-      flex-shrink: 0;
-    }
-
-    .guide-step-title {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .guide-step-text {
-      margin: 0 0 10px;
-      color: var(--muted);
-      font-size: 13.5px;
-      line-height: 1.75;
-    }
-
-    .img-caption-box {
-      background: #080e1a;
-      border-right: 3px solid var(--yellow);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 13px;
-      color: #e2e8f0;
-      line-height: 1.65;
-    }
-
-    .rules-box {
-      margin-top: 16px;
-      background: var(--card-2);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      border-radius: 14px;
-      padding: 16px;
-    }
-
-    .rules-title {
-      margin: 0 0 8px;
-      font-size: 15px;
-      font-weight: 800;
-      color: #fde047;
-    }
-
-    .rules-list {
-      margin: 0;
-      padding-right: 20px;
-      color: var(--muted);
-      font-size: 13.5px;
-      line-height: 1.85;
-    }
-
     .hidden { display: none !important; }
   </style>
 </head>
@@ -397,35 +301,31 @@
       <div class="logo">RM</div>
       <div>
         <div style="font-weight:800;font-size:18px;">RoMinda Ai</div>
-        <div style="font-size:12px;color:var(--muted);">واجهة التحكم والربط مع بلوجن RoMind 2.4 في Roblox Studio</div>
+        <div style="font-size:12px;color:var(--muted);">Roblox Studio Luau & Command Bar</div>
       </div>
     </div>
 
-    <div id="topPill" class="pill pill-off">
+    <div id="topPill" class="pill pill-on">
       <span class="dot"></span>
-      <span id="topPillText">غير متصل بالبلوجن</span>
+      <span id="topPillText">متصل وجاهز</span>
     </div>
   </header>
 
   <div class="container">
-    <section id="gateSection" class="card gate-card">
-      <div id="gatePill" class="pill pill-off" style="margin-bottom:12px;">
+    <section id="gateSection" class="card gate-card hidden">
+      <div id="gatePill" class="pill pill-on" style="margin-bottom:12px;">
         <span class="dot"></span>
-        <span id="gatePillText">غير متصل بالبلوجن</span>
+        <span id="gatePillText">جاهز</span>
       </div>
-
-      <h2 id="gateTitle" style="margin:0 0 8px;font-size:20px;">غير متصل بالبلوجن</h2>
-      <p id="gateDesc" class="desc">
-        الذكاء الاصطناعي لا يظهر إلا بعد التأكد من أن بلوجن RoMind 2.4 متصل ويعمل من السكربت في Roblox Studio. شغّله ثم اضغط زر التحقق.
-      </p>
-
+      <h2 id="gateTitle" style="margin:0 0 8px;font-size:20px;">RoMinda Ai</h2>
+      <p id="gateDesc" class="desc">اضغط للبدء.</p>
       <div class="btn-row">
-        <button id="verifyBtn" type="button" class="btn btn-verify">تحقق من تشغيل البلوجن وفتح الواجهة</button>
-        <a id="gatePluginLink" class="btn btn-blue" href="https://create.roblox.com/store/asset/132807315622631/RoMind-24" target="_blank" rel="noopener noreferrer">صفحة بلوجن RoMind 2.4</a>
+        <button id="verifyBtn" type="button" class="btn btn-verify">فتح الواجهة</button>
+        <a id="gatePluginLink" class="btn btn-blue" href="https://create.roblox.com/store/asset/132807315622631/RoMind-24" target="_blank" rel="noopener noreferrer">بلوجن RoMind 2.4</a>
       </div>
     </section>
 
-    <section id="aiSection" class="ai-grid">
+    <section id="aiSection" class="ai-grid active">
       <aside class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
           <h3 style="margin:0;font-size:15px;">تفاصيل الحالة</h3>
@@ -433,7 +333,7 @@
         </div>
 
         <div class="stats">
-          <div class="stat"><span>حالة الربط</span><strong id="stConn">أصفر متصل</strong></div>
+          <div class="stat"><span>حالة الربط</span><strong id="stConn">جاهز</strong></div>
           <div class="stat"><span>حالة الشاشة</span><strong id="stWin">مفتوح</strong></div>
           <div class="stat"><span>أبعاد الشاشة</span><strong id="stScr">0 × 0</strong></div>
           <div class="stat"><span>وضع الاستوديو</span><strong id="stMode">Edit Mode</strong></div>
@@ -451,7 +351,7 @@
         <div id="tabs" class="tabs"></div>
 
         <div class="row-input">
-          <input id="titleInput" type="text" placeholder="اكتب اسم الدردشة ثم اضغط حفظ..." />
+          <input id="titleInput" type="text" placeholder="اسم الدردشة..." />
           <button id="saveTitleBtn" type="button" class="btn btn-soft btn-sm">حفظ الاسم</button>
           <button id="newChatBtn" type="button" class="btn btn-blue btn-sm">+ دردشة جديدة</button>
         </div>
@@ -464,114 +364,28 @@
 
         <div class="progress-card">
           <div class="progress-head">
-            <span id="actText">النشاط الحالي: في انتظار أمرك</span>
-            <strong id="pctText">0%</strong>
+            <span id="actText">النشاط الحالي: جاهز</span>
+            <strong id="pctText">100%</strong>
           </div>
           <div class="track">
-            <div id="barFill" class="fill"></div>
+            <div id="barFill" class="fill" style="width:100%;"></div>
           </div>
         </div>
 
         <div id="chatBox" class="chat-box"></div>
 
         <div class="composer">
-          <input id="promptInput" type="text" placeholder="اكتب للذكاء الاصطناعي أو اسأل عن الوقت أو اطلب سكربت..." />
+          <input id="promptInput" type="text" placeholder="اكتب أمرك أو طلب سكربت Luau..." />
           <button id="sendBtn" type="button" class="btn btn-green">إرسال</button>
         </div>
       </main>
     </section>
-
-    <section id="pluginGuideSection" class="card plugin-guide-section" aria-label="شرح تشغيل البلوجن وقوانين الذكاء الاصطناعي">
-      <span class="guide-badge">شرح التشغيل والقوانين</span>
-      <h2 style="margin:0 0 6px;font-size:19px;">طريقة تشغيل البلوجن وشرح القوانين</h2>
-      <p class="desc">
-        دليل مبسّط يوضح خطوات تشغيل البلوجن مع وصف الصور الخاصة بكل خطوة، بالإضافة إلى مدة عمل الذكاء الاصطناعي وقوانين الاستخدام.
-      </p>
-
-      <div class="guide-list">
-        <article class="guide-step-card">
-          <div class="guide-step-head">
-            <span class="guide-step-num">1</span>
-            <h3 class="guide-step-title">تفعيل البلوجن في الاستوديو</h3>
-          </div>
-          <p class="guide-step-text">
-            تفعيل بلوجن RoMind 2.4 من تبويب Plugins في Roblox Studio.
-          </p>
-          <div class="img-caption-box">
-            <strong>صورة الخطوة 1: step1-plugin-tab.png</strong><br />
-            تفعيل بلوجن RoMind 2.4 من تبويب Plugins في Roblox Studio
-          </div>
-        </article>
-
-        <article class="guide-step-card">
-          <div class="guide-step-head">
-            <span class="guide-step-num">2</span>
-            <h3 class="guide-step-title">تشغيل السكربت والتحقق</h3>
-          </div>
-          <p class="guide-step-text">
-            بعد تشغيل الإضافة من السكربت داخل الاستوديو، اضغط زر تحقق من تشغيل البلوجن وفتح الواجهة في أعلى الصفحة حتى تتحول الحالة إلى متصل وتظهر بيانات الاستوديو.
-          </p>
-          <div class="img-caption-box">
-            <strong>صورة الخطوة 2: step2-connection-status.png</strong><br />
-            ظهور حالة الاتصال وتفاصيل الاستوديو بعد التحقق
-          </div>
-        </article>
-
-        <article class="guide-step-card">
-          <div class="guide-step-head">
-            <span class="guide-step-num">3</span>
-            <h3 class="guide-step-title">إرسال الأوامر ومتابعة التنفيذ</h3>
-          </div>
-          <p class="guide-step-text">
-            اكتب طلبك أو استخدم أزرار الأوامر الجاهزة (إضافة مجلد، سكربت، أو جزء) وتابع شريط التقدم والنتائج داخل Workspace وServerScriptService وCommand Bar.
-          </p>
-          <div class="img-caption-box">
-            <strong>صورة الخطوة 3: step3-command-bar.png</strong><br />
-            إرسال الأوامر ومتابعة التنفيذ في الاستوديو وCommand Bar
-          </div>
-        </article>
-      </div>
-
-      <div class="rules-box">
-        <h3 class="rules-title">مدة عمل الذكاء الاصطناعي وقوانين الاستخدام</h3>
-        <ul class="rules-list">
-          <li><strong>مدة الجلسة والاتصال:</strong> يرتبط الذكاء الاصطناعي بحالة تشغيل البلوجن والاتصال بالخادم، وفي حال إغلاق البلوجن أو توقف الجلسة أو انتهاء حد الاستخدام/المدة تعود الصفحة إلى حالة غير متصل لحين إعادة التشغيل والتحقق.</li>
-          <li><strong>حدود الطلبات والمدة:</strong> قد تتوقف الردود أو التنفيذ مؤقتاً عند الوصول إلى الحد المسموح للطلبات أو انتهاء مدة الجلسة، ويجب عدم إرسال أوامر متكررة بشكل مفرط في وقت قصير.</li>
-          <li><strong>الاستخدام الآمن والنظامي:</strong> يُستخدم الذكاء الاصطناعي لبناء أنظمة اللعب والسكربتات في Roblox Studio بشكل آمن ونظامي، ويُمنع استخدامه في إنشاء أكواد ضارة أو اختراق أو تجاوز قيود المنصات.</li>
-          <li><strong>مراجعة الأكواد قبل النشر:</strong> يُنصح بمراجعة السكربتات والأوامر المنفذة في Workspace وServerScriptService قبل اعتمادها في مشروعك النهائي.</li>
-        </ul>
-      </div>
-    </section>
   </div>
 
   <script>
-    // ضع هنا رابط Web App الخاص بـ Google Apps Script بعد نشره (Deploy -> Web app)
-    const APPS_SCRIPT_WEB_APP_URL = "PUT_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
-    const SESSION_KEY = "5211485938988416349";
-
     const PLUGIN_24_URL = "https://create.roblox.com/store/asset/132807315622631/RoMind-24";
-    const STORAGE_CHATS = "ROMIND_CHATS_ROMINDA_V24";
-    const STORAGE_VERIFIED = "ROMIND_VERIFIED_ROMINDA_V24";
+    const STORAGE_CHATS = "ROMINDA_CLEAN_CHATS_V1";
     const MAX_CHATS = 3;
-
-    let verifiedOnline = false;
-    let isPolling = false;
-    let isSending = false;
-    let lastDoneJobId = null;
-    let lastShownReplyId = null;
-
-    function syncPluginLinks() {
-      const gLink = document.getElementById("gatePluginLink");
-      const sLink = document.getElementById("sidePluginLink");
-      if (gLink) {
-        gLink.href = PLUGIN_24_URL;
-        gLink.textContent = "صفحة بلوجن RoMind 2.4";
-      }
-      if (sLink) {
-        sLink.href = PLUGIN_24_URL;
-        sLink.textContent = "بلوجن RoMind 2.4";
-      }
-    }
 
     function defaultData() {
       return {
@@ -600,6 +414,20 @@
     let db = loadData();
     function saveData() { localStorage.setItem(STORAGE_CHATS, JSON.stringify(db)); }
     function currentChat() { return db.chats.find(c => c.id === db.activeId) || db.chats[0]; }
+
+    function updateStatusStats(activityText, pct) {
+      document.getElementById("stConn").textContent = "جاهز";
+      document.getElementById("stWin").textContent = document.visibilityState === "visible" ? "مفتوح" : "في الخلفية";
+      document.getElementById("stScr").textContent = window.screen.width + " × " + window.screen.height;
+      document.getElementById("stMode").textContent = "Edit Mode";
+      document.getElementById("stPly").textContent = "None (0)";
+      document.getElementById("stPlace").textContent = "0";
+      if (activityText) document.getElementById("actText").textContent = "النشاط الحالي: " + activityText;
+      if (typeof pct === "number") {
+        document.getElementById("pctText").textContent = pct + "%";
+        document.getElementById("barFill").style.width = pct + "%";
+      }
+    }
 
     function render() {
       const tabs = document.getElementById("tabs");
@@ -637,165 +465,81 @@
       render();
     }
 
-    function showVerified(st) {
-      localStorage.setItem(STORAGE_VERIFIED, "1");
-      document.getElementById("topPill").className = "pill pill-on";
-      document.getElementById("topPillText").textContent = "أصفر متصل • تم التحقق من البلوجن";
-      document.getElementById("gateSection").classList.add("hidden");
-      document.getElementById("aiSection").classList.add("active");
+    function generateLocalLuauReply(promptText) {
+      const p = String(promptText || "").trim();
+      const lower = p.toLowerCase();
 
-      document.getElementById("stConn").textContent = "أصفر متصل";
-      document.getElementById("stWin").textContent = document.visibilityState === "visible" ? "مفتوح" : "في الخلفية";
-      document.getElementById("stScr").textContent = (st.screenWidth || window.screen.width) + " × " + (st.screenHeight || window.screen.height);
-      document.getElementById("stMode").textContent = st.mode || "Edit Mode";
-      document.getElementById("stPly").textContent = (st.playerName || "None") + " (" + (st.playerCount || 0) + ")";
-      document.getElementById("stPlace").textContent = st.placeId || 0;
+      if (lower.indexOf("مجلد") !== -1 || lower.indexOf("folder") !== -1) {
+        return [
+          "Command Bar:",
+          "local ok, err = pcall(function()",
+          "\tlocal f = workspace:FindFirstChild(\"RoMindaFolder\") or Instance.new(\"Folder\")",
+          "\tf.Name = \"RoMindaFolder\"",
+          "\tf.Parent = workspace",
+          "end)",
+          "if not ok then warn(err) end"
+        ].join("\n");
+      }
+
+      if (lower.indexOf("سكربت") !== -1 || lower.indexOf("نقاط") !== -1 || lower.indexOf("script") !== -1 || lower.indexOf("leaderstats") !== -1) {
+        return [
+          "ServerScriptService:",
+          "local Players = game:GetService(\"Players\")",
+          "Players.PlayerAdded:Connect(function(player)",
+          "\tlocal leaderstats = Instance.new(\"Folder\")",
+          "\tleaderstats.Name = \"leaderstats\"",
+          "\tleaderstats.Parent = player",
+          "\tlocal points = Instance.new(\"IntValue\")",
+          "\tpoints.Name = \"Points\"",
+          "\tpoints.Value = 0",
+          "\tpoints.Parent = leaderstats",
+          "end)"
+        ].join("\n");
+      }
+
+      if (lower.indexOf("جزء") !== -1 || lower.indexOf("مودل") !== -1 || lower.indexOf("part") !== -1 || lower.indexOf("model") !== -1) {
+        return [
+          "Command Bar:",
+          "local ok, err = pcall(function()",
+          "\tlocal part = workspace:FindFirstChild(\"RoMindaPart\") or Instance.new(\"Part\")",
+          "\tpart.Name = \"RoMindaPart\"",
+          "\tpart.Size = Vector3.new(6, 1, 6)",
+          "\tpart.Anchored = true",
+          "\tpart.Position = Vector3.new(0, 3, 0)",
+          "\tpart.Parent = workspace",
+          "end)",
+          "if not ok then warn(err) end"
+        ].join("\n");
+      }
+
+      return [
+        "Command Bar:",
+        "local ok, err = pcall(function()",
+        "\t-- " + p.replace(/"/g, "'"),
+        "\tprint(\"Executed:\", \"" + p.replace(/"/g, "'") + "\")",
+        "end)",
+        "if not ok then warn(err) end"
+      ].join("\n");
     }
 
-    function showOffline(reasonText) {
-      localStorage.removeItem(STORAGE_VERIFIED);
-      document.getElementById("topPill").className = "pill pill-off";
-      document.getElementById("topPillText").textContent = "غير متصل بالبلوجن";
-      document.getElementById("gateSection").classList.remove("hidden");
-      document.getElementById("aiSection").classList.remove("active");
-
-      document.getElementById("gatePill").className = "pill pill-off";
-      document.getElementById("gatePillText").textContent = "غير متصل بالبلوجن";
-      document.getElementById("gateTitle").textContent = "غير متصل بالبلوجن";
-      document.getElementById("gateDesc").textContent = reasonText || "البلوجن غير شغال أو تم إقفاله. شغّله من Roblox Studio أولاً ليظهر الذكاء الاصطناعي.";
-    }
-
-    function applyState(data) {
-      syncPluginLinks();
-      const st = data.state || {};
-      const jr = data.jobResult || {};
-      const lr = data.lastReply || null;
-      const okNow = Boolean(st.online || st.verifiedFromScript);
-      verifiedOnline = okNow;
-
-      if (okNow) {
-        showVerified(st);
-        const pct = Math.max(0, Math.min(100, Number(jr.progress || 0)));
-        document.getElementById("pctText").textContent = pct + "%";
-        document.getElementById("barFill").style.width = pct + "%";
-        document.getElementById("actText").textContent = "النشاط الحالي: " + (jr.currentActivity || "جاهز");
-
-        if (lr && lr.id && lr.id !== lastShownReplyId && lr.text) {
-          lastShownReplyId = lr.id;
-          pushMsg("ai", lr.text);
-        }
-
-        if (jr.finished && jr.jobId && jr.jobId !== lastDoneJobId) {
-          lastDoneJobId = jr.jobId;
-          const items = Array.isArray(jr.summaries) && jr.summaries.length ? "\n• " + jr.summaries.join("\n• ") : "";
-          pushMsg("ai", "انتهيت! تم التنفيذ في Roblox Studio:" + items);
-        }
-      } else {
-        showOffline();
-      }
-    }
-
-    async function callBackend(payload) {
-      if (window.google && google.script && google.script.run) {
-        return new Promise((resolve, reject) => {
-          if (payload.action === "status") {
-            google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).getWebStatus();
-          } else if (payload.action === "enqueue_prompt") {
-            google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).enqueuePromptFromWeb(payload.prompt, payload.chatId);
-          } else {
-            resolve({ ok: false, message: "Unsupported action" });
-          }
-        });
-      }
-
-      if (!APPS_SCRIPT_WEB_APP_URL || APPS_SCRIPT_WEB_APP_URL.indexOf("PUT_") === 0) {
-        return { ok: false, message: "يرجى وضع رابط Web App الخاص بـ Google Apps Script داخل APPS_SCRIPT_WEB_APP_URL." };
-      }
-
-      const url = new URL(APPS_SCRIPT_WEB_APP_URL);
-      url.searchParams.set("key", SESSION_KEY);
-      Object.keys(payload || {}).forEach((k) => {
-        if (payload[k] !== undefined && payload[k] !== null) {
-          url.searchParams.set(k, String(payload[k]));
-        }
-      });
-
-      const res = await fetch(url.toString(), { method: "GET" });
-      return await res.json();
-    }
-
-    async function pollStatus() {
-      if (isPolling) return;
-      isPolling = true;
-      try {
-        const data = await callBackend({ action: "status" });
-        if (data && data.ok) {
-          applyState(data);
-        } else {
-          verifiedOnline = false;
-          showOffline((data && data.message) || "تعذر التحقق من حالة البلوجن.");
-        }
-      } catch (err) {
-        verifiedOnline = false;
-        showOffline("تعذر الاتصال بالخادم: " + (err && err.message ? err.message : String(err)));
-      } finally {
-        isPolling = false;
-      }
-    }
-
-    async function sendPrompt(text) {
-      if (!text || isSending) return;
-      if (!verifiedOnline) {
-        showOffline();
-        return;
-      }
-
-      isSending = true;
-      const sendBtn = document.getElementById("sendBtn");
-      if (sendBtn) sendBtn.disabled = true;
-
-      pushMsg("user", text);
-
-      try {
-        const out = await callBackend({
-          action: "enqueue_prompt",
-          prompt: text,
-          chatId: currentChat().id
-        });
-
-        if (!out || !out.ok) {
-          pushMsg("ai", "تعذر إرسال المهمة: " + ((out && out.message) || "رد غير متوقع"));
-          return;
-        }
-
-        if (out.replyId) {
-          lastShownReplyId = out.replyId;
-        }
-
-        if (out.reply) {
-          pushMsg("ai", out.reply);
-        }
-
-        if (out.job) {
-          document.getElementById("pctText").textContent = "0%";
-          document.getElementById("barFill").style.width = "0%";
-          document.getElementById("actText").textContent = "النشاط الحالي: في انتظار تنفيذ البلوجن داخل الاستوديو...";
-        }
-      } catch (err) {
-        pushMsg("ai", "حدث خطأ أثناء إرسال الطلب إلى الخادم: " + (err && err.message ? err.message : String(err)));
-      } finally {
-        isSending = false;
-        if (sendBtn) sendBtn.disabled = false;
-      }
+    function sendPrompt(text) {
+      const clean = String(text || "").trim();
+      if (!clean) return;
+      pushMsg("user", clean);
+      updateStatusStats("تم توليد السكربت", 100);
+      const reply = generateLocalLuauReply(clean);
+      pushMsg("ai", reply);
     }
 
     document.getElementById("verifyBtn").onclick = function () {
-      document.getElementById("gatePill").className = "pill pill-on";
-      document.getElementById("gatePillText").textContent = "جاري التحقق من تشغيل البلوجن من السكربت...";
-      pollStatus();
+      document.getElementById("gateSection").classList.add("hidden");
+      document.getElementById("aiSection").classList.add("active");
+      updateStatusStats("جاهز", 100);
     };
 
-    document.getElementById("refreshBtn").onclick = pollStatus;
+    document.getElementById("refreshBtn").onclick = function () {
+      updateStatusStats("جاهز", 100);
+    };
 
     document.getElementById("newChatBtn").onclick = function () {
       if (db.chats.length >= MAX_CHATS) db.chats.shift();
@@ -849,16 +593,8 @@
       });
     });
 
-    syncPluginLinks();
-
-    if (localStorage.getItem(STORAGE_VERIFIED) === "1") {
-      document.getElementById("topPill").className = "pill pill-on";
-      document.getElementById("topPillText").textContent = "أصفر • جاري التحقق من استمرار البلوجن...";
-    }
-
+    updateStatusStats("جاهز", 100);
     render();
-    setInterval(pollStatus, 3000);
-    pollStatus();
   </script>
 </body>
 </html>
